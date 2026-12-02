@@ -80,7 +80,7 @@ class Registration(Base):
     id = Column(Integer, primary_key=True)
     event_id = Column(Integer, ForeignKey("events.id"), nullable=False, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    status = Column(String(16), nullable=False, default="pending")
+    status = Column(String(16), nullable=False, default="pending")  # pending|confirmed|cancelled
     created_at = Column(DateTime, nullable=False, server_default=func.now())
     cancelled_at = Column(DateTime)
     cancel_reason = Column(String(255))
@@ -96,7 +96,7 @@ class Schedule(Base):
     subject = Column(String(255), nullable=False)
     teacher = Column(String(255))
     room = Column(String(64))
-    lesson_type = Column(String(32))
+    lesson_type = Column(String(32))  # лекция|семинар|лаб
     start_at = Column(DateTime, nullable=False, index=True)
     end_at = Column(DateTime, nullable=False)
 
@@ -144,8 +144,8 @@ class Notification(Base):
     __tablename__ = "notifications"
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-    event_id = Column(Integer, ForeignKey("events.id"))
-    type = Column(String(32), nullable=False)
+    event_id = Column(Integer, ForeignKey("events.id"))  # nullable — не только про события
+    type = Column(String(32), nullable=False)  # registration|event|debt
     message = Column(String(512), nullable=False)
     is_read = Column(Boolean, nullable=False, default=False)
     created_at = Column(DateTime, nullable=False, server_default=func.now())
