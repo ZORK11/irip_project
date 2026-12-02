@@ -10,7 +10,9 @@ class EventSchema(BaseModel):
     location: str = Field(default=None)
 
 
-class EventResponce(BaseModel):
+class EventResponse(BaseModel):
+    id: int
+    model_config = ConfigDict(from_attributes=True)
     title: str
     description: str
     start_at: datetime
@@ -19,8 +21,17 @@ class EventResponce(BaseModel):
     capacity: int
     taken_seats: int
     registration_open: bool
+    category_id: int
     created_at: datetime
 
-class UserSchema(BaseModel):
-    pass
+
+class EventCreate(BaseModel):
+    title: str = Field(..., min_length=3, max_length=255)
+    description: str | None = None
+    start_at: datetime
+    end_at: datetime
+    location: str | None = None
+    capacity: int = Field(..., gt=0, le=10_000)
+    category_id: int | None = None
+    registration_open: bool = True
 
