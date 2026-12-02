@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean,Column,DateTime,ForeignKey,Integer,String,Text,UniqueConstraint,func
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import relationship
 
 from database import Base
@@ -7,7 +7,7 @@ from database import Base
 class Role(Base):
     __tablename__ = "roles"
     id = Column(Integer, primary_key=True)
-    name = Column(String(32), nullable=False, unique=True)  # student|organizer|admin
+    name = Column(String(32), nullable=False, unique=True)
 
 
 class Group(Base):
@@ -80,7 +80,7 @@ class Registration(Base):
     id = Column(Integer, primary_key=True)
     event_id = Column(Integer, ForeignKey("events.id"), nullable=False, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    status = Column(String(16), nullable=False, default="pending")     # pending|confirmed|cancelled
+    status = Column(String(16), nullable=False, default="pending")
     created_at = Column(DateTime, nullable=False, server_default=func.now())
     cancelled_at = Column(DateTime)
     cancel_reason = Column(String(255))
@@ -96,7 +96,7 @@ class Schedule(Base):
     subject = Column(String(255), nullable=False)
     teacher = Column(String(255))
     room = Column(String(64))
-    lesson_type = Column(String(32))           # лекция|семинар|лаб
+    lesson_type = Column(String(32))
     start_at = Column(DateTime, nullable=False, index=True)
     end_at = Column(DateTime, nullable=False)
 
@@ -110,7 +110,7 @@ class Debt(Base):
     subject = Column(String(255), nullable=False)
     teacher = Column(String(255))
     deadline = Column(DateTime, nullable=False)
-    status = Column(String(16), nullable=False, default="active")  # active|closed
+    status = Column(String(16), nullable=False, default="active")
     created_at = Column(DateTime, nullable=False, server_default=func.now())
 
     user = relationship("User", back_populates="debts")
@@ -144,8 +144,8 @@ class Notification(Base):
     __tablename__ = "notifications"
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-    event_id = Column(Integer, ForeignKey("events.id"))            # nullable — не только про события
-    type = Column(String(32), nullable=False)                      # registration|event|debt
+    event_id = Column(Integer, ForeignKey("events.id"))
+    type = Column(String(32), nullable=False)
     message = Column(String(512), nullable=False)
     is_read = Column(Boolean, nullable=False, default=False)
     created_at = Column(DateTime, nullable=False, server_default=func.now())
