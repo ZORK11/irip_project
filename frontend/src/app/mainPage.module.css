@@ -1,0 +1,205 @@
+/* @import "tailwindcss"; */
+
+:root {
+  --color-background: #61248C;
+  --color-primary: #8C2474;
+  --color-primary-dark: #372132;
+  --color-accent: #FFBAF1;
+  --color-grey: #8B8B8B;
+  --color-border: #372132;
+  --color-text: #56248C;
+  --color-text-header: #FFFFFF;
+  --color-text-muted: #8B8B8B;
+  --border-radius: 5px;
+  --padding: 10px;
+  --padding-small: 5px;
+}
+
+.mainPageContainer {
+  position: relative;
+  display: grid;
+  grid-template-rows: 90px 2fr 2fr 90px;
+  grid-template-areas: 
+    "header" 
+    "calendar" 
+    "today" 
+  ;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  padding: var(--padding);
+  gap: var(--padding);
+}
+
+.mainPageHeader {
+  position: relative;
+  grid-area: header;
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-header);
+  border-radius: var(--border-radius);
+  /* padding: var(--padding-small) var(--padding); */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mainPageHeaderLogo {
+  position: absolute;
+  display: block;
+  height: 70px;
+  width: 70px;
+  border-radius: 100%;
+  background-color: var(--color-accent);
+  left: var(--padding);
+}
+
+.mainPageHeaderTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-text-header);
+  display: flex;
+  align-items: center;
+}
+
+.mainPageCalendar {
+  grid-area: calendar;
+  background-color: var(--color-primary);
+  border-radius: var(--border-radius);
+  padding: var(--padding);
+}
+
+.mainPageCalendarTable {
+  width: 100%;
+  /* border-collapse: collapse; */
+}
+
+.mainPageCalendarCell {
+  width: 14.28%;
+  height: 100px;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid var(--color-border);
+}
+
+.mainPageToday {
+  grid-area: today;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-primary);
+  border-radius: var(--border-radius);
+  padding: var(--padding);
+  overflow-y: auto;
+  max-height: 33vh;
+  gap: var(--padding-small);
+}
+
+.mainPageToday::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.mainPageToday::-webkit-scrollbar-track {
+  background: var(--color-primary-dark);
+  border-radius: 10px;
+}
+.mainPageToday::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 10px;
+}
+.mainPageToday::-webkit-scrollbar-button {
+  display: none;
+}
+
+
+.mainPageTodayTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-text-header);
+}
+
+.mainPageTodayItem {
+  display: flex;
+  background-color: var(--color-primary-dark);
+  border-radius: var(--border-radius);
+  padding: var(--padding-small) var(--padding);
+}
+
+.mainPageTodayItemTextContainer {
+  display: flex;
+  flex-direction: column;
+  /* align-items: center;
+  justify-content: center; */
+  height: 100%;
+  /* color: var(--color-text-header); */
+}
+
+.mainPageTodayItemTitle { 
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-text-header);
+}
+
+.mainPageTodayItemTime {
+  font-size: 1rem;
+  color: var(--color-text-header);
+}
+
+.mainPageTodayItemDesc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.mainPageTodayItemButtonsContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--padding-small);
+}
+
+.mainPageTodayItemButton {
+  background-color: var(--color-accent);
+  border-radius: var(--border-radius);
+  padding: var(--padding-small);
+  color: var(--color-text-header);
+  font-size: 0.875rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.mainPageTodayItemButton:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-header);
+}
+
+.mainPageNavigation {
+  position: absolute;
+  display: flex;
+  justify-content: space-around;
+  height: 90px;
+  bottom: var(--padding);
+  background-color: var(--color-primary-dark);
+  border-radius: var(--border-radius);
+  padding: var(--padding);
+  width: calc(100% - 2 * var(--padding));
+  left: var(--padding);
+  padding: var(--padding);
+}
+
+.mainPageNavigationLogo {
+  display: block;
+  height: 70px;
+  width: 70px;
+  border-radius: 100%;
+  background-color: var(--color-accent);
+  object-fit: cover;
+}
+
+/* .mainPageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  background-color: var(--color-background);
+} */
+
+
+
