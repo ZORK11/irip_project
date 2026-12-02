@@ -1,8 +1,14 @@
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.sql.functions import current_user
+
 from database import engine, Base, get_db, Session
-from models import Student
+from models import *
 from auth import router as auth_router  # Импортируем твой роутер из auth.py
+from schemas import EventCreate, EventResponse
+from models import Event, Category
+from typing import List
+from datetime import datetime
 
 Base.metadata.create_all(bind=engine)
 
@@ -21,15 +27,19 @@ app.add_middleware(
 # 3. Подключаем роутер (логин)
 app.include_router(auth_router)
 
-# 4. Базовый эндпоинт для проверки
-@app.get("/")
-def read_root(db: Session = Depends(get_db)):
-    students = db.query(Student).all()
-    return {"students": students}
+@app.get("/events", response_model=List[EventResponse])
+def get_events(from_: datetime = Query(..., alias="from"),
+               to: datetime = Query(..., alias="to"),
+               db: Session = Depends(get_db)):
 
-@app.post('/create_student/{name}')
-def add_student(name, db: Session = Depends(get_db)):
-    student = Student(name = name)
-    db.add(student)
+    events = db.query(Event).filter(Event.start_at >= from_, Event.start_at <= to, Event.registration_open).order_by(Event.start_at.asc()).all()
+    return events
+
+@app.post('/createEvent', response_model=EventResponse)
+def create_event(payload: EventCreate, db: Session = Depends(get_db)):
+    current_user = 1
+    event = Event(**payload.model_dump(),organizer_id = current_user, taken_seats = 0)
+    db.add(event)
     db.commit()
-
+    db.refresh(event)
+    return event
