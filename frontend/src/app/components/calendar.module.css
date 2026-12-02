@@ -1,0 +1,49 @@
+
+
+.mainPageCalendarTableContainer {
+    height: 100%;
+    width: 100%;
+}
+
+.mainPageCalendarTable {
+    height: 85%;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0px;
+}
+
+.mainPageCalendarCell {
+    text-align: center;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-accent);
+    border-radius: var(--border-radius);
+}
+
+.mainPageCalendarMonthYear {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    height: 10%;
+    padding: 0 var(--padding);
+    color: var(--color-text-header);
+}
+
+.monthYearButton {
+    display: flex;
+    width: 60px;
+    font-size: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    background-color: var(--color-accent);
+    border-radius: var(--border-radius);
+    color: var(--color-text-muted);
+}
+
+.monthYearButton:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-header);
+}
+
