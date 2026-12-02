@@ -12,10 +12,8 @@ from datetime import datetime
 
 Base.metadata.create_all(bind=engine)
 
-# 1. Создаем приложение (вот тут появляется app!)
 app = FastAPI(title="ИРИП МИРЭА API", version="1.0.0")
 
-# 2. Настраиваем CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -24,7 +22,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# 3. Подключаем роутер (логин)
 app.include_router(auth_router)
 
 @app.get("/events", response_model=List[EventResponse])

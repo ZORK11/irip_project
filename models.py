@@ -7,7 +7,7 @@ from database import Base
 class Role(Base):
     __tablename__ = "roles"
     id = Column(Integer, primary_key=True)
-    name = Column(String(32), nullable=False, unique=True)  # student|organizer|admin
+    name = Column(String(32), nullable=False, unique=True)
 
 
 class Group(Base):
@@ -110,7 +110,7 @@ class Debt(Base):
     subject = Column(String(255), nullable=False)
     teacher = Column(String(255))
     deadline = Column(DateTime, nullable=False)
-    status = Column(String(16), nullable=False, default="active")  # active|closed
+    status = Column(String(16), nullable=False, default="active")
     created_at = Column(DateTime, nullable=False, server_default=func.now())
 
     user = relationship("User", back_populates="debts")

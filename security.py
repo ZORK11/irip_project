@@ -5,27 +5,30 @@ from jose import jwt
 from passlib.context import CryptContext
 from dotenv import load_dotenv
 
-#переменные из .env
 load_dotenv()
 
-# key iz .env
 SECRET_KEY = os.getenv("SECRET_KEY", "super_secret_key_change_me_later")
+if SECRET_KEY == "super_secret_key_change_me_later":
+    import warnings
+    warnings.warn("Set a unique SECRET_KEY in .env before deployment", RuntimeWarning)
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 1440))
 
-# bcrypt 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
+
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Проверяет, совпадает ли введенный пароль с хэшем из базы"""
+    """Проверка пароля с хешем"""
     return pwd_context.verify(plain_password, hashed_password)
 
+
 def get_password_hash(password: str) -> str:
-    """Хэш пароль (при регистрации"""
+    """Хеширование пароля"""
     return pwd_context.hash(password)
 
+
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
-    """JWT-токен"""
+    """Создание JWT токена"""
     to_encode = data.copy()
     if expires_delta:
         expire = datetime.utcnow() + expires_delta
