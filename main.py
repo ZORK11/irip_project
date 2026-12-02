@@ -1,8 +1,12 @@
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
 from database import engine, Base, get_db, Session
-from models import Student
+from models import *
 from auth import router as auth_router  # Импортируем твой роутер из auth.py
+from schemas import EventSchema, UserSchema, EventResponce
+from models import Event, Category
+from typing import List
+from datetime import datetime
 
 Base.metadata.create_all(bind=engine)
 
@@ -21,15 +25,10 @@ app.add_middleware(
 # 3. Подключаем роутер (логин)
 app.include_router(auth_router)
 
-# 4. Базовый эндпоинт для проверки
-@app.get("/")
-def read_root(db: Session = Depends(get_db)):
-    students = db.query(Student).all()
-    return {"students": students}
+@app.get("/events", response_model=List[EventResponce])
+def get_events(from_: datetime = Query(..., alias="from"),
+               to: datetime = Query(..., alias="to"),
+               db: Session = Depends(get_db)):
 
-@app.post('/create_student/{name}')
-def add_student(name, db: Session = Depends(get_db)):
-    student = Student(name = name)
-    db.add(student)
-    db.commit()
-
+    events = db.query(Event).filter(Event.start_at >= from_, Event.start_at <= to, Event.registration_open).all()
+    return events
