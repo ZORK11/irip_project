@@ -43,7 +43,7 @@
 }
 
 .mainPageHeaderLogo {
-  position: absolute;
+  /* position: absolute; */
   display: block;
   height: 70px;
   width: 70px;
@@ -57,7 +57,7 @@
   font-weight: bold;
   color: var(--color-text-header);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .mainPageCalendar {

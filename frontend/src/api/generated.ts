@@ -4,13 +4,55 @@
  * ИРИП МИРЭА API
  * OpenAPI spec version: 1.0.0
  */
-export interface BodyLoginApiLoginPost {
+export interface BodyLoginApiAuthLoginPost {
   grant_type?: string | null;
   username: string;
   password: string;
   scope?: string;
   client_id?: string | null;
   client_secret?: string | null;
+}
+
+export interface BodyRegisterApiAuthRegisterPost {
+  grant_type?: string | null;
+  username: string;
+  password: string;
+  scope?: string;
+  client_id?: string | null;
+  client_secret?: string | null;
+}
+
+export interface EventCreate {
+  /**
+     * @minLength 3
+     * @maxLength 255
+     */
+  title: string;
+  description?: string | null;
+  start_at: string;
+  end_at: string;
+  location?: string | null;
+  /**
+     * @maximum 10000
+     * @exclusiveMinimum 0
+     */
+  capacity: number;
+  category_id?: number | null;
+  registration_open?: boolean;
+}
+
+export interface EventResponse {
+  id: number;
+  title: string;
+  description: string;
+  start_at: string;
+  end_at: string;
+  location: string;
+  capacity: number;
+  taken_seats: number;
+  registration_open: boolean;
+  category_id: number;
+  created_at: string;
 }
 
 export type ValidationErrorCtx = { [key: string]: unknown };
@@ -26,6 +68,11 @@ export interface ValidationError {
 export interface HTTPValidationError {
   detail?: ValidationError[];
 }
+
+export type GetEventsEventsGetParams = {
+  from: string;
+  to: string;
+};
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
   const seen = new Set<string>();
@@ -47,54 +94,55 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
-export type loginApiLoginPostResponse200 = {
+export type registerApiAuthRegisterPostResponse201 = {
   data: unknown
-  status: 200
+  status: 201
 }
 
-export type loginApiLoginPostResponse422 = {
+export type registerApiAuthRegisterPostResponse422 = {
   data: HTTPValidationError
   status: 422
 }
 
-export type loginApiLoginPostResponseSuccess = (loginApiLoginPostResponse200) & {
+export type registerApiAuthRegisterPostResponseSuccess = (registerApiAuthRegisterPostResponse201) & {
   headers: Headers;
 };
-export type loginApiLoginPostResponseError = (loginApiLoginPostResponse422) & {
+export type registerApiAuthRegisterPostResponseError = (registerApiAuthRegisterPostResponse422) & {
   headers: Headers;
 };
 
-export type loginApiLoginPostResponse = (loginApiLoginPostResponseSuccess | loginApiLoginPostResponseError)
+export type registerApiAuthRegisterPostResponse = (registerApiAuthRegisterPostResponseSuccess | registerApiAuthRegisterPostResponseError)
 
-export const getLoginApiLoginPostUrl = () => {
-
-
+export const getRegisterApiAuthRegisterPostUrl = () => {
 
 
-  return `http://127.0.0.1:8000/api/login`
+
+
+  return `http://127.0.0.1:8000/api/auth/register`
 }
 
 /**
- * @summary Login
+ * Регистрация нового пользователя
+ * @summary Register
  */
-export const loginApiLoginPost = async (bodyLoginApiLoginPost: BodyLoginApiLoginPost, options?: RequestInit): Promise<loginApiLoginPostResponse> => {
+export const registerApiAuthRegisterPost = async (bodyRegisterApiAuthRegisterPost: BodyRegisterApiAuthRegisterPost, options?: RequestInit): Promise<registerApiAuthRegisterPostResponse> => {
     const formUrlEncoded = new URLSearchParams();
-if(bodyLoginApiLoginPost.grant_type !== undefined && bodyLoginApiLoginPost.grant_type !== null) {
- formUrlEncoded.append(`grant_type`, bodyLoginApiLoginPost.grant_type);
+if(bodyRegisterApiAuthRegisterPost.grant_type !== undefined && bodyRegisterApiAuthRegisterPost.grant_type !== null) {
+ formUrlEncoded.append(`grant_type`, bodyRegisterApiAuthRegisterPost.grant_type);
  }
-formUrlEncoded.append(`username`, bodyLoginApiLoginPost.username);
-formUrlEncoded.append(`password`, bodyLoginApiLoginPost.password);
-if(bodyLoginApiLoginPost.scope !== undefined) {
- formUrlEncoded.append(`scope`, bodyLoginApiLoginPost.scope);
+formUrlEncoded.append(`username`, bodyRegisterApiAuthRegisterPost.username);
+formUrlEncoded.append(`password`, bodyRegisterApiAuthRegisterPost.password);
+if(bodyRegisterApiAuthRegisterPost.scope !== undefined) {
+ formUrlEncoded.append(`scope`, bodyRegisterApiAuthRegisterPost.scope);
  }
-if(bodyLoginApiLoginPost.client_id !== undefined && bodyLoginApiLoginPost.client_id !== null) {
- formUrlEncoded.append(`client_id`, bodyLoginApiLoginPost.client_id);
+if(bodyRegisterApiAuthRegisterPost.client_id !== undefined && bodyRegisterApiAuthRegisterPost.client_id !== null) {
+ formUrlEncoded.append(`client_id`, bodyRegisterApiAuthRegisterPost.client_id);
  }
-if(bodyLoginApiLoginPost.client_secret !== undefined && bodyLoginApiLoginPost.client_secret !== null) {
- formUrlEncoded.append(`client_secret`, bodyLoginApiLoginPost.client_secret);
+if(bodyRegisterApiAuthRegisterPost.client_secret !== undefined && bodyRegisterApiAuthRegisterPost.client_secret !== null) {
+ formUrlEncoded.append(`client_secret`, bodyRegisterApiAuthRegisterPost.client_secret);
  }
 
-  const res = await fetch(getLoginApiLoginPostUrl(),
+  const res = await fetch(getRegisterApiAuthRegisterPostUrl(),
   {
     ...options,
     method: 'POST',
@@ -106,38 +154,118 @@ if(bodyLoginApiLoginPost.client_secret !== undefined && bodyLoginApiLoginPost.cl
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: loginApiLoginPostResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as loginApiLoginPostResponse
+  const data: registerApiAuthRegisterPostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as registerApiAuthRegisterPostResponse
 }
 
 
 
-export type readRootGetResponse200 = {
+export type loginApiAuthLoginPostResponse200 = {
   data: unknown
   status: 200
 }
 
-export type readRootGetResponseSuccess = (readRootGetResponse200) & {
+export type loginApiAuthLoginPostResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type loginApiAuthLoginPostResponseSuccess = (loginApiAuthLoginPostResponse200) & {
   headers: Headers;
 };
-;
+export type loginApiAuthLoginPostResponseError = (loginApiAuthLoginPostResponse422) & {
+  headers: Headers;
+};
 
-export type readRootGetResponse = (readRootGetResponseSuccess)
+export type loginApiAuthLoginPostResponse = (loginApiAuthLoginPostResponseSuccess | loginApiAuthLoginPostResponseError)
 
-export const getReadRootGetUrl = () => {
-
-
+export const getLoginApiAuthLoginPostUrl = () => {
 
 
-  return `http://127.0.0.1:8000/`
+
+
+  return `http://127.0.0.1:8000/api/auth/login`
 }
 
 /**
- * @summary Read Root
+ * Вход в систему, возвращает JWT токен
+ * @summary Login
  */
-export const readRootGet = async ( options?: RequestInit): Promise<readRootGetResponse> => {
+export const loginApiAuthLoginPost = async (bodyLoginApiAuthLoginPost: BodyLoginApiAuthLoginPost, options?: RequestInit): Promise<loginApiAuthLoginPostResponse> => {
+    const formUrlEncoded = new URLSearchParams();
+if(bodyLoginApiAuthLoginPost.grant_type !== undefined && bodyLoginApiAuthLoginPost.grant_type !== null) {
+ formUrlEncoded.append(`grant_type`, bodyLoginApiAuthLoginPost.grant_type);
+ }
+formUrlEncoded.append(`username`, bodyLoginApiAuthLoginPost.username);
+formUrlEncoded.append(`password`, bodyLoginApiAuthLoginPost.password);
+if(bodyLoginApiAuthLoginPost.scope !== undefined) {
+ formUrlEncoded.append(`scope`, bodyLoginApiAuthLoginPost.scope);
+ }
+if(bodyLoginApiAuthLoginPost.client_id !== undefined && bodyLoginApiAuthLoginPost.client_id !== null) {
+ formUrlEncoded.append(`client_id`, bodyLoginApiAuthLoginPost.client_id);
+ }
+if(bodyLoginApiAuthLoginPost.client_secret !== undefined && bodyLoginApiAuthLoginPost.client_secret !== null) {
+ formUrlEncoded.append(`client_secret`, bodyLoginApiAuthLoginPost.client_secret);
+ }
 
-  const res = await fetch(getReadRootGetUrl(),
+  const res = await fetch(getLoginApiAuthLoginPostUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/x-www-form-urlencoded' }, options?.headers),
+    body: formUrlEncoded
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: loginApiAuthLoginPostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as loginApiAuthLoginPostResponse
+}
+
+
+
+export type getEventsEventsGetResponse200 = {
+  data: EventResponse[]
+  status: 200
+}
+
+export type getEventsEventsGetResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type getEventsEventsGetResponseSuccess = (getEventsEventsGetResponse200) & {
+  headers: Headers;
+};
+export type getEventsEventsGetResponseError = (getEventsEventsGetResponse422) & {
+  headers: Headers;
+};
+
+export type getEventsEventsGetResponse = (getEventsEventsGetResponseSuccess | getEventsEventsGetResponseError)
+
+export const getGetEventsEventsGetUrl = (params: GetEventsEventsGetParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `http://127.0.0.1:8000/events?${stringifiedParams}` : `http://127.0.0.1:8000/events`
+}
+
+/**
+ * @summary Get Events
+ */
+export const getEventsEventsGet = async (params: GetEventsEventsGetParams, options?: RequestInit): Promise<getEventsEventsGetResponse> => {
+
+  const res = await fetch(getGetEventsEventsGetUrl(params),
   {
     ...options,
     method: 'GET'
@@ -149,56 +277,56 @@ export const readRootGet = async ( options?: RequestInit): Promise<readRootGetRe
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: readRootGetResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as readRootGetResponse
+  const data: getEventsEventsGetResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getEventsEventsGetResponse
 }
 
 
 
-export type addStudentCreateStudentNamePostResponse200 = {
-  data: unknown
+export type createEventCreateEventPostResponse200 = {
+  data: EventResponse
   status: 200
 }
 
-export type addStudentCreateStudentNamePostResponse422 = {
+export type createEventCreateEventPostResponse422 = {
   data: HTTPValidationError
   status: 422
 }
 
-export type addStudentCreateStudentNamePostResponseSuccess = (addStudentCreateStudentNamePostResponse200) & {
+export type createEventCreateEventPostResponseSuccess = (createEventCreateEventPostResponse200) & {
   headers: Headers;
 };
-export type addStudentCreateStudentNamePostResponseError = (addStudentCreateStudentNamePostResponse422) & {
+export type createEventCreateEventPostResponseError = (createEventCreateEventPostResponse422) & {
   headers: Headers;
 };
 
-export type addStudentCreateStudentNamePostResponse = (addStudentCreateStudentNamePostResponseSuccess | addStudentCreateStudentNamePostResponseError)
+export type createEventCreateEventPostResponse = (createEventCreateEventPostResponseSuccess | createEventCreateEventPostResponseError)
 
-export const getAddStudentCreateStudentNamePostUrl = (name: unknown,) => {
-
-
+export const getCreateEventCreateEventPostUrl = () => {
 
 
-  return `http://127.0.0.1:8000/create_student/${name}`
+
+
+  return `http://127.0.0.1:8000/createEvent`
 }
 
 /**
- * @summary Add Student
+ * @summary Create Event
  */
-export const addStudentCreateStudentNamePost = async (name: unknown, options?: RequestInit): Promise<addStudentCreateStudentNamePostResponse> => {
+export const createEventCreateEventPost = async (eventCreate: EventCreate, options?: RequestInit): Promise<createEventCreateEventPostResponse> => {
 
-  const res = await fetch(getAddStudentCreateStudentNamePostUrl(name),
+  const res = await fetch(getCreateEventCreateEventPostUrl(),
   {
     ...options,
-    method: 'POST'
-
-
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(eventCreate)
   }
 )
 
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: addStudentCreateStudentNamePostResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as addStudentCreateStudentNamePostResponse
+  const data: createEventCreateEventPostResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createEventCreateEventPostResponse
 }
