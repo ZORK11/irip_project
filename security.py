@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from typing import Optional
 from jose import jwt
 from dotenv import load_dotenv
-from fastapi import Depends
+from fastapi import Depends, HTTPException
 from database import get_db, Session
 from fastapi.security import OAuth2PasswordBearer
 from pwdlib import PasswordHash
@@ -56,7 +56,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
     sub = payload.get("sub")
     user_id = int(sub)
-
     user = db.query(User).filter(User.id == user_id).first()
-
+    if user is None:
+        raise HTTPException(status_code=404, detail='User not found')
     return user
