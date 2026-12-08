@@ -21,6 +21,7 @@ class EventResponse(BaseModel):
     capacity: int
     taken_seats: int
     registration_open: bool
+    organizer_id: int
     category_id: int
     created_at: datetime
 

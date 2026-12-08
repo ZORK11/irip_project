@@ -9,6 +9,7 @@ from schemas import EventCreate, EventResponse
 from models import Event, Category
 from typing import List
 from datetime import datetime
+from security import get_current_user
 
 Base.metadata.create_all(bind=engine)
 
@@ -33,9 +34,8 @@ def get_events(from_: datetime = Query(..., alias="from"),
     return events
 
 @app.post('/createEvent', response_model=EventResponse)
-def create_event(payload: EventCreate, db: Session = Depends(get_db)):
-    current_user = 1
-    event = Event(**payload.model_dump(),organizer_id = current_user, taken_seats = 0)
+def create_event(payload: EventCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    event = Event(**payload.model_dump(),organizer_id = current_user.id, taken_seats = 0)
     db.add(event)
     db.commit()
     db.refresh(event)
